@@ -1,0 +1,12 @@
+# Эти сайты (и поддомены) никогда не усыпляются
+localhost
+127.0.0.1
+meet.google.com
+zoom.us
+teams.microsoft.com
+docs.google.com
+figma.com
+music.youtube.com
+open.spotify.com
+music.yandex.ru
+claude.ai

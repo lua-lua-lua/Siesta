@@ -1,0 +1,7 @@
+.DS_Store
+siesta
+siesta-arm64
+siesta-x86_64
+Siesta.app/
+Siesta.iconset/
+*.dmg

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>💤</title>
+<style>
+  @font-face { font-family: "Montserrat Alternates"; src: url("fonts/MontserratAlternates-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Montserrat Alternates"; src: url("fonts/MontserratAlternates-Medium.ttf"); font-weight: 500; }
+  @font-face { font-family: "Montserrat Alternates"; src: url("fonts/MontserratAlternates-SemiBold.ttf"); font-weight: 600; }
+  @font-face { font-family: "Montserrat Alternates"; src: url("fonts/MontserratAlternates-Bold.ttf"); font-weight: 700; }
+  :root {
+    color-scheme: light dark;
+    --bg: #f3f3f1; --fg: #1d1d1f; --muted: #6e6e73; --faint: #a1a1a6;
+    --glow: rgba(94, 92, 230, .32); --tile: #fff; --pill: rgba(0, 0, 0, .06);
+    --btn: #f3e9d2; --btn-fg: #4a3a1e; --btn-edge: rgba(120, 95, 50, .22); --btn-shadow: rgba(120, 95, 50, .18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --fg: #f5f5f7; --muted: #a1a1a6; --faint: #6e6e73;
+      --glow: rgba(94, 92, 230, .38); --tile: #2c2c2e; --pill: rgba(255, 255, 255, .09);
+      --btn: #ece2c8; --btn-fg: #2e2616; --btn-edge: rgba(255, 255, 255, .25); --btn-shadow: rgba(0, 0, 0, .35);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg); color: var(--fg); cursor: pointer;
+    font: 15px/1.45 "Montserrat Alternates", -apple-system, system-ui, sans-serif;
+    display: grid; place-items: center; padding: 16px; overflow: hidden;
+  }
+  body::before {
+    content: ""; position: fixed; left: 50%; top: 42%; width: min(900px, 140vw); height: 420px;
+    transform: translate(-50%, -50%); border-radius: 50%;
+    background: radial-gradient(closest-side, var(--glow), transparent); pointer-events: none;
+  }
+  main { position: relative; text-align: center; max-width: 560px; width: 100%; }
+  .tile {
+    width: 84px; height: 84px; margin: 0 auto 20px; border-radius: 20px; background: var(--tile);
+    display: grid; place-items: center; box-shadow: 0 6px 24px rgba(0, 0, 0, .12);
+    font: 600 38px/1 "Montserrat Alternates", -apple-system, sans-serif; overflow: hidden;
+  }
+  .tile img { width: 52px; height: 52px; object-fit: contain; }
+  h1 { font-size: 22px; font-weight: 700; letter-spacing: -.01em; margin: 0 0 4px; overflow-wrap: anywhere; }
+  .url { color: var(--muted); margin: 0 0 16px; overflow-wrap: anywhere; }
+  .pill {
+    display: inline-block; padding: 5px 14px; border-radius: 999px; background: var(--pill);
+    font-size: 13px; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums;
+  }
+  button {
+    display: block; width: min(280px, 100%); margin: 24px auto 10px; padding: 14px; border: 0;
+    border-radius: 999px; background: var(--btn); color: var(--btn-fg); font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1;
+    cursor: pointer; box-shadow: inset 0 0 0 1px var(--btn-edge), 0 8px 24px var(--btn-shadow);
+  }
+  button:hover { filter: brightness(1.03);
+  }
+  button:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+  .hint { color: var(--faint); font-size: 13px; margin: 0; }
+  footer { position: fixed; bottom: 16px; left: 0; right: 0; text-align: center; color: var(--faint); font-size: 12px; }
+</style>
+<main>
+  <div class="tile" id="tile"></div>
+  <h1 id="name"></h1>
+  <p class="url" id="url"></p>
+  <span class="pill" id="pill"></span>
+  <button id="go" type="button">Вернуть</button>
+  <p class="hint">Или нажмите в любом месте страницы</p>
+</main>
+<footer>Усыплено Siesta</footer>
+<script>
+  const p = new URLSearchParams(location.hash.slice(1));
+  const u = p.get('u') || '';
+  let site = null;
+  try { const x = new URL(u); if (x.protocol === 'http:' || x.protocol === 'https:') site = x; } catch (e) {}
+  const title = p.get('t') || u;
+  document.title = '💤 ' + title;
+  document.getElementById('name').textContent = title;
+  document.getElementById('url').textContent = site ? (site.host + site.pathname + site.search).replace(/\/$/, '') : 'Адрес не найден';
+
+  // Иконка: первая буква сразу, иконка сайта, если загрузится
+  const tile = document.getElementById('tile');
+  tile.textContent = site ? site.hostname.replace(/^www\./, '')[0].toUpperCase() : '?';
+  if (site) {
+    const img = new Image();
+    img.alt = '';
+    img.onload = () => { if (img.naturalWidth > 1) tile.replaceChildren(img); };
+    img.src = site.origin + '/favicon.ico';
+  }
+
+  // Время сна и оценка освобождённого
+  const since = Number(p.get('s')) || 0;
+  function ago() {
+    const m = Math.max(0, Math.floor((Date.now() / 1000 - since) / 60));
+    if (!since) return 'Спит';
+    if (m < 1) return 'Спит меньше минуты';
+    const h = Math.floor(m / 60);
+    return 'Спит ' + (h ? h + ' ч ' + (m % 60) + ' мин' : m + ' мин');
+  }
+  // Цифры Siesta дописывает в адрес позже, без перезагрузки страницы, поэтому читаем адрес при каждом показе
+  function render() {
+    const q = new URLSearchParams(location.hash.slice(1));
+    const mb = Number(q.get('m')), cpu = Number(q.get('c'));
+    const parts = [ago()];
+    if (q.has('m')) parts.push(mb > 0 ? '≈' + Math.round(mb) + ' МБ освобождено' : 'память пока не освобождена');
+    if (q.has('c') && cpu > 0) parts.push('≈' + cpu.toFixed(cpu < 1 ? 1 : 0) + '% CPU');
+    // Замер занимает до минуты; если цифр так и нет (например, Siesta перезапускали), молчим
+    if (!q.has('m') && since && Date.now() / 1000 - since < 120) parts.push('считаю память…');
+    document.getElementById('pill').textContent = parts.join(' · ');
+  }
+  render();
+  window.addEventListener('hashchange', render);
+  // В фоне и во сне Mac Safari замораживает таймеры, поэтому пересчитываем время, как только вкладку снова видно
+  const refresh = () => { if (document.visibilityState === 'visible') render(); };
+  document.addEventListener('visibilitychange', refresh);
+  window.addEventListener('focus', refresh);
+  window.addEventListener('pageshow', refresh);
+  setInterval(refresh, 5000);
+
+  function wake() { if (site) location.replace(site.href); }
+  document.body.addEventListener('click', wake);
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') wake(); });
+  if (!site) { document.getElementById('go').disabled = true; }
+
+  // Режим «будить при открытии»
+  if (p.get('a') === '1' && site) {
+    let t;
+    const f = () => { clearTimeout(t); if (document.visibilityState === 'visible') t = setTimeout(wake, 400); };
+    document.addEventListener('visibilitychange', f);
+    f();
+  }
+</script>
+</html>

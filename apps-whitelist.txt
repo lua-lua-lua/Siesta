@@ -1,0 +1,14 @@
+# Программы, которые никогда не предлагать закрыть: bundle id или имя, по строке
+com.apple.finder
+com.apple.Safari
+com.anthropic.claudefordesktop
+Claude
+com.apple.Terminal
+com.googlecode.iterm2
+dev.warp.Warp-Stable
+com.apple.dt.Xcode
+com.apple.Music
+com.spotify.client
+us.zoom.xos
+com.apple.FaceTime
+com.microsoft.teams2
