@@ -11,8 +11,8 @@ cat > "$A/Contents/Info.plist" <<'P'
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundleExecutable</key><string>siesta</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>2</string>
-<key>CFBundleShortVersionString</key><string>1.1</string>
+<key>CFBundleVersion</key><string>3</string>
+<key>CFBundleShortVersionString</key><string>1.2</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>NSHumanReadableCopyright</key><string>Siesta</string>
 <key>LSUIElement</key><true/>
